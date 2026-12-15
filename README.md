@@ -1,212 +1,212 @@
  <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:12002F,45:7027A0,100:00D4FF&height=220&section=header&text=MIN%20HEAP&fontSize=65&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=Priority%20Queue%20%7C%20Heap%20Operations%20%7C%20C%2B%2B&descAlignY=60&descSize=17" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:16002B,45:7027A0,100:00D4FF&height=220&section=header&text=MIN%20HEAP&fontSize=65&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=Priority%20Queue%20%7C%20Heap%20Operations%20%7C%20C%2B%2B&descAlignY=60&descSize=17" width="100%"/>
 
 # ⚡ MIN HEAP — PRIORITY QUEUE
 
-### Organising priorities. Maintaining order. Retrieving the minimum.
+**A visual journey through binary heaps, priority management and heap algorithms.**
 
-![C++](https://img.shields.io/badge/Language-C++-00599C?style=for-the-badge&logo=cplusplus)
+![C++](https://img.shields.io/badge/C++-Programming-00599C?style=for-the-badge&logo=cplusplus)
 ![Data Structure](https://img.shields.io/badge/Data_Structure-Min_Heap-7027A0?style=for-the-badge)
-![Concept](https://img.shields.io/badge/Concept-Priority_Queue-00BCD4?style=for-the-badge)
-![Status](https://img.shields.io/badge/Project-Learning_Implementation-2E8B57?style=for-the-badge)
-
-**A visual exploration of how a Min Heap maintains priority through a complete binary tree.**
+![Priority Queue](https://img.shields.io/badge/Concept-Priority_Queue-00BCD4?style=for-the-badge)
+![Algorithms](https://img.shields.io/badge/Algorithms-Heapify-8A2BE2?style=for-the-badge)
 
 </div>
 
 ---
 
-## 🌌 01. Project Overview
+## 01. Project Overview
 
-A **Min Heap** is a specialised tree-based data structure in which the value of every parent node is smaller than or equal to the values of its children.
+A **Min Heap** is a complete binary tree in which the parent node is always smaller than or equal to its children.
 
-It is commonly used to implement a **Priority Queue**, where the element with the highest priority (smallest value in a Min Heap) is processed first.
+It is used to implement a **Priority Queue**, where the smallest element is retrieved first.
 
-Unlike a normal queue that follows FIFO order, a priority queue processes elements according to their priority.
+Unlike a normal queue, which follows FIFO, a priority queue processes elements according to their priority.
 
-### 🎯 Project Objectives
+### Project Objectives
 
-- Understand the structure of a Complete Binary Tree.
+- Understand complete binary trees.
 - Implement Min Heap operations using C++.
-- Understand insertion and deletion through heapify operations.
-- Explore how a priority queue manages elements.
-- Analyse the time complexity of heap operations.
+- Explore heap insertion and deletion.
+- Understand heapify-up and heapify-down.
+- Learn how priority queues organise elements.
+- Analyse time and space complexity.
 
 ---
 
-## 🧠 02. Understanding the Min Heap
+## 02. Understanding the Min Heap
 
-A Min Heap follows two important rules:
+### Min Heap Property
 
-1. **Complete Binary Tree:** Every level is completely filled except possibly the last, which is filled from left to right.
-2. **Min Heap Property:** Every parent node must be smaller than or equal to its children.
+For every node:
 
-### Example Min Heap
+\[
+Parent \leq LeftChild
+\]
+
+\[
+Parent \leq RightChild
+\]
+
+### Binary Tree Representation
 
 ```text
-                 10
-               /    \
-             20      15
-            /  \    /  \
-           30  40  25  35
+                    10
+                  /    \
+                20      15
+               /  \    /  \
+              30  40  25  35
 ```
 
-The root contains the minimum element.
+The root node contains the minimum value.
 
 ### Array Representation
 
-A binary heap can be stored efficiently in an array without using explicit pointers between nodes.
-
 ```text
-Index:    0   1   2   3   4   5   6
-Value:   10  20  15  30  40  25  35
+Index:     0   1   2   3   4   5   6
+          ---------------------------
+Value:    10  20  15  30  40  25  35
 ```
 
-### Mathematical Relationships
+### Mathematical Index Relationships
 
-For a zero-indexed array:
-
-| Relationship | Formula |
+| Operation | Formula |
 |---|---|
 | Parent | `(i - 1) / 2` |
 | Left Child | `2 * i + 1` |
 | Right Child | `2 * i + 2` |
-| Root | `i = 0` |
-
-For example, if the current node is at index `2`:
-
-```text
-Parent      = (2 - 1) / 2 = 0
-Left Child  = 2(2) + 1   = 5
-Right Child = 2(2) + 2   = 6
-```
+| Root | `0` |
 
 ---
 
-## ⚙️ 03. Architecture of the Priority Queue
+## 03. Min Heap Architecture
 
 ```mermaid
 flowchart TD
-    A([Priority Queue]) --> B[Insert Element]
-    A --> C[Get Minimum]
-    A --> D[Delete Minimum]
-    B --> E[Heapify Up]
-    E --> F[Maintain Min Heap]
-    D --> G[Replace Root with Last Element]
-    G --> H[Heapify Down]
-    H --> F
-    C --> I[Return Root Element]
-    F --> J([Valid Min Heap])
-    I --> K([Minimum Retrieved])
+    A([Min Heap]) --> B[Complete Binary Tree]
+    A --> C[Array Representation]
+    B --> D[Min Heap Property]
+    C --> E[Parent and Child Indexing]
+    D --> F[Priority Queue]
+    E --> F
+    F --> G[Insertion]
+    F --> H[Deletion]
+    F --> I[Minimum Retrieval]
+    G --> J[Heapify Up]
+    H --> K[Heapify Down]
 ```
-
-### Core Operations
-
-| Operation | Purpose |
-|---|---|
-| Insert | Add a new element |
-| Get Minimum | Return the smallest element |
-| Delete Minimum | Remove the root element |
-| Heapify Up | Restore order after insertion |
-| Heapify Down | Restore order after deletion |
-| Display | Show heap elements |
 
 ---
 
-## ➕ 04. Insertion — Heapify Up
+## 04. Animated Min Heap Tree Visualisation
 
-When a new element is inserted, it is first placed in the next available position to preserve the complete binary tree structure.
+### Animation 1 — Complete Binary Tree
 
-Then it is compared with its parent.
+![Min Heap Tree Animation](assets/minheap-tree.gif)
 
-If the child is smaller, the two elements are swapped.
+*Watch the binary tree form and maintain the Min Heap property.*
 
-This continues until the Min Heap property is restored.
+### Animation 2 — Insertion and Heapify Up
+
+![Min Heap Insertion Animation](assets/minheap-insertion.gif)
+
+*New elements enter at the next available leaf position and move upward through comparisons and swaps.*
+
+### Animation 3 — Deletion and Heapify Down
+
+![Min Heap Deletion Animation](assets/minheap-deletion.gif)
+
+*The root is removed, the final element replaces it, and the smaller child determines the downward movement.*
+
+### Animation 4 — Priority Queue
+
+![Priority Queue Animation](assets/priority-queue.gif)
+
+*Elements are processed in ascending priority order.*
+
+---
+
+## 05. Insertion — Heapify Up
+
+Insertion adds a new element at the end of the heap.
+
+The element is compared with its parent. If it is smaller, both are swapped.
+
+This process continues until the Min Heap property is restored.
 
 ### Insertion Flowchart
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B[Insert New Element at End]
-    B --> C[Find Parent Index]
-    C --> D{Child Smaller Than Parent?}
-    D -- Yes --> E[Swap Child and Parent]
+    A([Start]) --> B[Insert Element at End]
+    B --> C[Calculate Parent Index]
+    C --> D{Element Smaller Than Parent?}
+    D -- Yes --> E[Swap Elements]
     E --> C
-    D -- No --> F[Stop Heapify Up]
-    F --> G([Min Heap Restored])
+    D -- No --> F[Stop]
+    F --> G([Heap Property Restored])
 ```
 
 ### Example: Insert 5
 
-**Initial Heap**
+**Initial Tree**
 
 ```text
-                 10
-               /    \
-             20      15
-            /  \    /
-           30  40  25
+                    10
+                  /    \
+                20      15
+               /  \    /
+              30  40  25
 ```
 
-**Step 1 — Insert 5 at the next available position**
+**Step 1 — Insert 5**
 
 ```text
-                 10
-               /    \
-             20      15
-            /  \    /  \
-           30  40  25   5
+                    10
+                  /    \
+                20      15
+               /  \    /  \
+              30  40  25   5
 ```
 
-**Step 2 — Compare 5 with parent 15 and swap**
+**Step 2 — Swap 5 with 15**
 
 ```text
-                 10
-               /    \
-             20       5
-            /  \    /  \
-           30  40  25  15
+                    10
+                  /    \
+                20       5
+               /  \    /  \
+              30  40  25  15
 ```
 
-**Step 3 — Compare 5 with parent 10 and swap**
+**Step 3 — Swap 5 with 10**
 
 ```text
-                  5
-               /    \
-             20      10
-            /  \    /  \
-           30  40  25  15
+                     5
+                  /    \
+                20      10
+               /  \    /  \
+              30  40  25  15
 ```
 
-<details>
-<summary>📐 Insertion arithmetic</summary>
-
-For the newly inserted element at index `i`:
+### Insertion Algorithm
 
 ```cpp
 parent = (i - 1) / 2;
+
+while (i > 0 && heap[i] < heap[parent])
+{
+    swap(heap[i], heap[parent]);
+    i = parent;
+    parent = (i - 1) / 2;
+}
 ```
-
-While:
-
-```cpp
-heap[i] < heap[parent]
-```
-
-Swap the two values and update:
-
-```cpp
-i = parent;
-```
-
-</details>
 
 ---
 
-## ➖ 05. Deletion — Heapify Down
+## 06. Deletion — Heapify Down
 
-In a Min Heap, deletion usually removes the minimum element at the root.
+Deletion removes the root, which contains the minimum element.
 
 The last element replaces the root, and the heap is adjusted downward.
 
@@ -214,124 +214,77 @@ The last element replaces the root, and the heap is adjusted downward.
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B[Remove Root Element]
+    A([Start]) --> B[Remove Root]
     B --> C[Move Last Element to Root]
-    C --> D[Compare with Left and Right Children]
+    C --> D[Compare with Children]
     D --> E{Parent is Smallest?}
     E -- No --> F[Swap with Smaller Child]
     F --> D
     E -- Yes --> G[Stop Heapify Down]
-    G --> H([Min Heap Restored])
+    G --> H([Heap Restored])
 ```
 
 ### Example: Delete Minimum
 
-**Initial Heap**
+**Initial Tree**
 
 ```text
-                 5
-               /   \
-             20     10
-            /  \   /  \
-           30  40 25  15
+                    5
+                  /   \
+                20     10
+               /  \   /  \
+              30  40 25  15
 ```
 
-**Step 1 — Remove root 5**
-
-Move the last element, 15, to the root.
+**Step 1 — Replace root with last element**
 
 ```text
-                 15
-               /    \
-             20      10
-            /  \    /
-           30  40  25
+                    15
+                  /    \
+                20      10
+               /  \    /
+              30  40  25
 ```
 
-**Step 2 — Compare with children**
-
-The smaller child is 10. Swap 15 and 10.
+**Step 2 — Swap with smaller child**
 
 ```text
-                 10
-               /    \
-             20      15
-            /  \    /
-           30  40  25
+                    10
+                  /    \
+                20      15
+               /  \    /
+              30  40  25
 ```
 
-**Final Heap**
-
-```text
-                 10
-               /    \
-             20      15
-            /  \    /
-           30  40  25
-```
-
-<details>
-<summary>📐 Deletion arithmetic</summary>
-
-For a node at index `i`:
+### Deletion Algorithm
 
 ```cpp
 left  = 2 * i + 1;
 right = 2 * i + 2;
 ```
 
-Choose the smallest among the parent and its existing children.
-
-If a child is smaller than the parent, swap and continue downward.
-
-</details>
+Select the smallest among the parent and its existing children. Swap if necessary and continue downward.
 
 ---
 
-## 🎞️ 06. Algorithm Animation Gallery
+## 07. Priority Queue Working
 
-The following sections are designed for actual GIF demonstrations. Add your generated GIF files to an `assets` folder in the repository.
+A Priority Queue stores elements based on their priority.
 
-### Animation 1 — Insertion
-
-![Min Heap Insertion Animation](assets/minheap-insertion.gif)
-
-*Visual sequence: insert → compare → swap → restore heap property.*
-
-### Animation 2 — Deletion
-
-![Min Heap Deletion Animation](assets/minheap-deletion.gif)
-
-*Visual sequence: remove root → move last node → compare children → heapify down.*
-
-### Animation 3 — Priority Queue
-
-![Priority Queue Animation](assets/priority-queue.gif)
-
-*Visual sequence: elements arrive with different priorities and the minimum-priority value is processed first.*
-
-> These GIFs are asset placeholders until the corresponding animation files are added. The Mermaid diagrams elsewhere in this README are static diagrams, not moving animations.
-
----
-
-## 🔢 07. Priority Queue Working
-
-A Priority Queue is an abstract data type in which every element is assigned a priority.
-
-In a Min Heap implementation, the smallest value is treated as the highest priority.
+In a Min Heap, the smallest element has the highest priority.
 
 ### Example
 
-Suppose the following elements are inserted:
+**Inserted Elements**
 
 ```text
 40, 10, 30, 5, 20
 ```
 
-The priority queue returns elements in this order:
+**Extraction Order**
 
 ```text
-5 → 10 → 20 → 30 → 40
+5  →  10  →  20  →  30  →  40
 ```
 
 ### Priority Queue Flow
@@ -340,63 +293,67 @@ The priority queue returns elements in this order:
 flowchart TD
     A([Incoming Elements]) --> B[Insert into Min Heap]
     B --> C[Arrange by Priority]
-    C --> D[Minimum at Root]
+    C --> D[Minimum Element at Root]
     D --> E[Extract Minimum]
-    E --> F[Process Highest Priority]
-    F --> G{More Elements?}
+    E --> F[Process Element]
+    F --> G{Elements Remaining?}
     G -- Yes --> D
     G -- No --> H([Completed])
 ```
 
 ---
 
-## 🧮 08. Time Complexity Analysis
+## 08. Heap Mathematics
 
-Let `n` represent the number of elements in the heap.
-
-| Operation | Time Complexity | Explanation |
-|---|---|---|
-| Get Minimum | O(1) | Root contains minimum |
-| Insert | O(log n) | May move up the tree |
-| Delete Minimum | O(log n) | May move down the tree |
-| Heapify | O(log n) | Traverses heap height |
-| Build Heap | O(n) | Bottom-up heap construction |
-| Search | O(n) | No complete sorted order |
-
-### Why O(log n)?
-
-A complete binary tree with `n` elements has a height proportional to:
+For a complete binary tree with `n` elements:
 
 \[
-h = \lfloor \log_2(n) \rfloor
+Height = \lfloor \log_2(n) \rfloor
 \]
 
-Insertion and deletion travel at most from the bottom to the root or from the root to the bottom.
+### Index Calculation
 
-Therefore:
+For zero-based indexing:
 
 \[
-T(n) = O(\log n)
+Parent(i) = \lfloor (i-1)/2 \rfloor
 \]
 
----
+\[
+Left(i) = 2i+1
+\]
 
-## 🌍 09. Real-World Applications
+\[
+Right(i) = 2i+2
+\]
 
-| Application | How a Min Heap Helps |
+### Complexity
+
+| Operation | Time Complexity |
 |---|---|
-| CPU Scheduling | Select the task with the smallest priority value |
-| Dijkstra's Algorithm | Retrieve the unsettled vertex with the smallest distance |
-| Event Simulation | Process the next event with the earliest timestamp |
-| Network Routing | Support efficient minimum-distance selection |
-| Job Scheduling | Select the next job based on priority |
-| Merging Sorted Lists | Efficiently retrieve the smallest current element |
-
-*These are practical application patterns of priority queues; this educational implementation is not itself a complete operating-system scheduler or routing system.*
+| Get Minimum | O(1) |
+| Insert | O(log n) |
+| Delete Minimum | O(log n) |
+| Heapify | O(log n) |
+| Build Heap | O(n) |
+| Search | O(n) |
 
 ---
 
-## 🏗️ 10. Project Structure
+## 09. Real-World Applications
+
+| Application | Usage |
+|---|---|
+| CPU Scheduling | Selecting tasks by priority |
+| Dijkstra's Algorithm | Extracting the smallest tentative distance |
+| Event Simulation | Processing the earliest event |
+| Network Routing | Efficient minimum-distance selection |
+| Job Scheduling | Selecting the next job |
+| Merging Sorted Lists | Finding the smallest current element |
+
+---
+
+## 10. Project Structure
 
 ```text
 MinHeap-Priority-Queue/
@@ -406,6 +363,7 @@ MinHeap-Priority-Queue/
 ├── imp.cpp
 │
 ├── assets/
+│   ├── minheap-tree.gif
 │   ├── minheap-insertion.gif
 │   ├── minheap-deletion.gif
 │   └── priority-queue.gif
@@ -415,45 +373,42 @@ MinHeap-Priority-Queue/
 
 ---
 
-## 💻 11. Technology Stack
+## 11. Technology Stack
 
-- **Language:** C++
-- **Concept:** Min Heap
-- **Data Structure:** Complete Binary Tree
-- **Abstract Data Type:** Priority Queue
-- **Core Algorithms:** Heapify Up and Heapify Down
-- **Visual Documentation:** Mermaid Flowcharts and Tree Diagrams
-- **Version Control:** Git and GitHub
+- C++
+- Binary Heap
+- Complete Binary Tree
+- Priority Queue
+- Heapify Algorithms
+- Git and GitHub
+- Mermaid Diagrams
+- GIF Animation Assets
 
 ---
 
-## 🚀 12. Future Enhancements
+## 12. Learning Outcomes
 
-- Interactive heap visualiser.
-- Animated insertion and deletion.
-- Support for custom priority values.
+- Understanding complete binary trees.
+- Implementing heap operations.
+- Understanding parent-child relationships.
+- Learning heapify-up and heapify-down.
+- Applying priority queue concepts.
+- Analysing algorithm complexity.
+
+---
+
+## 13. Future Enhancements
+
+- Interactive Min Heap visualiser.
 - Max Heap implementation.
-- Min Heap and Max Heap comparison.
-- Priority Queue using STL.
+- Custom priority values.
+- STL Priority Queue comparison.
 - Real-time scheduling simulation.
+- Animated comparison of Min Heap and Max Heap.
 
 ---
 
-## 🎓 13. Learning Outcomes
-
-Through this implementation, I explored:
-
-- How complete binary trees work.
-- How arrays represent binary heaps.
-- How insertion maintains the Min Heap property.
-- How deletion restores heap order.
-- How priority queues differ from normal queues.
-- How mathematical index relationships support heap operations.
-- How to analyse algorithm efficiency.
-
----
-
-## 👩‍💻 Author
+## Author
 
 **Hansika B. M**
 
@@ -464,14 +419,10 @@ Mepco Schlenk Engineering College
 
 *Beyond syntax. Focused on systems, solutions, and scale.*
 
----
-
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D4FF,50:7027A0,100:12002F&height=130&section=footer&animation=fadeIn" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D4FF,50:7027A0,100:16002B&height=140&section=footer&animation=fadeIn" width="100%"/>
 
 ### ⚡ Every element has a priority. Every operation has a purpose.
-
-**Built with C++ | Powered by Data Structures**
 
 </div>
